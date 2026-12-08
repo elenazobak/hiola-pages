@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join on Hiola</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="You're invited to a chat on Hiola">
+<meta property="og:description" content="Write in your language. Everyone reads in theirs.">
+<style>
+  :root { --teal:#00C9A7; --teal-dark:#00A088; --ink:#1C1C1E; --muted:#6B6B70; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; }
+  main { max-width:440px; margin:0 auto; padding:48px 24px 40px; text-align:center; }
+  .logo { width:72px; height:72px; border-radius:18px; background:linear-gradient(135deg,var(--teal),var(--teal-dark)); display:grid; place-items:center; margin:0 auto 20px; color:#fff; font-weight:800; font-size:30px; }
+  h1 { font-size:28px; line-height:1.15; margin:0 0 8px; }
+  p { margin:0 0 24px; color:var(--muted); }
+  .btn { display:block; width:100%; padding:17px; border-radius:16px; font-size:19px; font-weight:700; text-decoration:none; margin:0 0 12px; }
+  .primary { background:var(--teal); color:#fff; }
+  .secondary { background:#F2F2F7; color:var(--ink); }
+  .code { margin:28px 0 6px; font-size:15px; color:var(--muted); }
+  .digits { font-size:40px; font-weight:800; letter-spacing:.12em; font-variant-numeric:tabular-nums; }
+  .steps { text-align:start; margin:28px 0 0; padding:18px 20px; background:#F7F7FA; border-radius:16px; color:var(--ink); font-size:16px; }
+  .steps li { margin:6px 0; }
+  [dir=rtl] .steps { text-align:right; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true">hi</div>
+  <h1 id="t">You're invited to a chat on Hiola</h1>
+  <p id="s">Write in your language. Everyone reads in theirs.</p>
+  <a class="btn primary" id="open" href="#">Open the invite</a>
+  <a class="btn secondary" id="get" href="https://apps.apple.com/app/id6759498003">Get Hiola</a>
+  <div class="code" id="cl">Your invite code</div>
+  <div class="digits" id="code">——</div>
+  <ol class="steps" id="steps">
+    <li>Get Hiola from the App Store.</li>
+    <li>Open it and sign up.</li>
+    <li>Tap the ticket icon and type the code.</li>
+  </ol>
+</main>
+<script>
+{
+  const raw = new URLSearchParams(location.search).get('c') || '';
+  const code = raw.replace(/[^A-Za-z0-9]/g, '').slice(0, 12);
+  document.getElementById('code').textContent = code || '——';
+  document.getElementById('open').href = code ? 'hiola://join/' + encodeURIComponent(code) : 'hiola://';
+
+  const T = {
+    he: { dir:'rtl', t:'הוזמנת לצ׳אט ב-Hiola', s:'כל אחד כותב בשפה שלו. כולם קוראים בשפה שלהם.', open:'פתיחת ההזמנה', get:'להורדת Hiola', cl:'קוד ההזמנה שלך', steps:['הורידו את Hiola מה-App Store.','פתחו והירשמו.','לחצו על סמל הכרטיס והקלידו את הקוד.'] },
+    ru: { t:'Вас пригласили в чат в Hiola', s:'Пишите на своём языке. Каждый читает на своём.', open:'Открыть приглашение', get:'Скачать Hiola', cl:'Ваш код приглашения', steps:['Скачайте Hiola в App Store.','Откройте и зарегистрируйтесь.','Нажмите на значок билета и введите код.'] },
+    es: { t:'Te invitaron a un chat en Hiola', s:'Escribe en tu idioma. Cada uno lee en el suyo.', open:'Abrir la invitación', get:'Descargar Hiola', cl:'Tu código de invitación', steps:['Descarga Hiola en el App Store.','Ábrela y regístrate.','Toca el icono del boleto y escribe el código.'] },
+    uk: { t:'Вас запросили в чат у Hiola', s:'Пишіть своєю мовою. Кожен читає своєю.', open:'Відкрити запрошення', get:'Завантажити Hiola', cl:'Ваш код запрошення', steps:['Завантажте Hiola з App Store.','Відкрийте та зареєструйтеся.','Натисніть значок квитка й введіть код.'] },
+    ar: { dir:'rtl', t:'تمت دعوتك إلى محادثة على Hiola', s:'اكتب بلغتك. والجميع يقرأ بلغته.', open:'فتح الدعوة', get:'تنزيل Hiola', cl:'رمز الدعوة الخاص بك', steps:['نزّل Hiola من App Store.','افتحه وسجّل.','اضغط على أيقونة التذكرة واكتب الرمز.'] },
+    fr: { t:'Vous êtes invité à une discussion sur Hiola', s:'Écrivez dans votre langue. Chacun lit dans la sienne.', open:"Ouvrir l'invitation", get:'Télécharger Hiola', cl:"Votre code d'invitation", steps:["Téléchargez Hiola sur l'App Store.","Ouvrez-la et inscrivez-vous.","Touchez l'icône du ticket et saisissez le code."] },
+    de: { t:'Du bist zu einem Chat auf Hiola eingeladen', s:'Schreib in deiner Sprache. Alle lesen in ihrer.', open:'Einladung öffnen', get:'Hiola laden', cl:'Dein Einladungscode', steps:['Lade Hiola im App Store.','Öffne die App und registriere dich.','Tippe auf das Ticket-Symbol und gib den Code ein.'] },
+    pt: { t:'Você foi convidado para um chat no Hiola', s:'Escreva no seu idioma. Cada um lê no seu.', open:'Abrir o convite', get:'Baixar o Hiola', cl:'Seu código de convite', steps:['Baixe o Hiola na App Store.','Abra e cadastre-se.','Toque no ícone do ingresso e digite o código.'] },
+    zh: { t:'你被邀请加入 Hiola 聊天', s:'用你的语言写。每个人用自己的语言读。', open:'打开邀请', get:'下载 Hiola', cl:'你的邀请码', steps:['从 App Store 下载 Hiola。','打开并注册。','点击票券图标并输入邀请码。'] },
+  };
+  const lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  const L = T[lang];
+  if (L) {
+    document.documentElement.lang = lang;
+    if (L.dir) document.documentElement.dir = L.dir;
+    document.title = L.t;
+    for (const k of ['t', 's', 'open', 'get', 'cl']) document.getElementById(k).textContent = L[k];
+    document.getElementById('steps').replaceChildren(...L.steps.map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
+  }
+}
+</script>
+</body>
+</html>
